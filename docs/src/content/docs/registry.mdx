@@ -12,7 +12,15 @@ The registry publishes a ready-to-use example for each setup:
 | `datetime-picker-tanstack-form` | TanStack Form and Zod |
 | `datetime-picker-formisch` | Formisch and Valibot |
 
-Add the registry to your `components.json`:
+Install one straight from GitHub. Examples install to `components/datetime-picker-examples/` and pull in the picker and only that example's form library:
+
+```bash
+npx shadcn@latest add mrphilipp7/shadcn-datetime-picker/datetime-picker-react-hook-form
+```
+
+## Registry namespace (optional)
+
+To install by a short name, add the registry to your `components.json`:
 
 ```json title="components.json"
 {
@@ -22,15 +30,11 @@ Add the registry to your `components.json`:
 }
 ```
 
-Then install by name. Examples install to `components/datetime-picker-examples/` and pull in the picker and only that example's form library:
-
-```bash
-npx shadcn@latest add @mrphilipp7/datetime-picker-react-hook-form
-```
+Then `npx shadcn@latest add @mrphilipp7/datetime-picker-react-hook-form` works too.
 
 ## AI assistants
 
-With the registry in your `components.json`, the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) lets Claude Code, Cursor and other MCP clients search this registry and pull the right example for your form library:
+With the namespace in your `components.json`, the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) lets Claude Code, Cursor and other MCP clients search this registry and pull the right example for your form library:
 
 ```bash
 npx shadcn@latest mcp init
