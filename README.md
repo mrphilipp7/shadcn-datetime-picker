@@ -15,12 +15,12 @@ Designed to sit alongside shadcn's `Input` and `Field` components with matching 
 ## Installation
 
 ```bash
-npx shadcn@latest add https://mrphilipp7.github.io/shadcn-datetime-picker/r/datetime-picker.json
+npx shadcn@latest add mrphilipp7/shadcn-datetime-picker/datetime-picker
 ```
 
-This installs a single file, `components/ui/datetime-picker.tsx` (or `src/components/ui/datetime-picker.tsx` if your project uses a `src` directory), plus the `button` and `scroll-area` shadcn components and the `@internationalized/date` and `react-aria-components` dependencies it relies on. Icons are inlined as SVGs, so no icon library is required.
+This installs the component straight from this GitHub repo via [GitHub Registries](https://ui.shadcn.com/docs/registry/github), with no `components.json` setup. Add `#<tag-or-commit>` to pin a version. It installs a single file, `components/ui/datetime-picker.tsx` (or `src/components/ui/datetime-picker.tsx` if your project uses a `src` directory), plus the `button` and `scroll-area` shadcn components and the `@internationalized/date` and `react-aria-components` dependencies it relies on. Icons are inlined as SVGs, so no icon library is required.
 
-The older `https://raw.githubusercontent.com/mrphilipp7/shadcn-datetime-picker/main/public/r/...` URLs still work.
+The hosted URL (`npx shadcn@latest add https://mrphilipp7.github.io/shadcn-datetime-picker/r/datetime-picker.json`) and the older `https://raw.githubusercontent.com/mrphilipp7/shadcn-datetime-picker/main/public/r/...` URLs still work.
 
 > **Upgrading from an earlier version?** The picker used to install to `components/datetime-picker/` as two files. After reinstalling, delete that folder (`datetime-picker.tsx` and `datetime-picker-context.ts`) and change imports from `@/components/datetime-picker/datetime-picker` to `@/components/ui/datetime-picker`.
 
@@ -291,7 +291,13 @@ The registry publishes a ready-to-use example for each setup:
 | `datetime-picker-tanstack-form` | TanStack Form + Zod |
 | `datetime-picker-formisch` | Formisch + Valibot |
 
-To use them, add this registry to your `components.json`:
+Install them the same way. Examples install to `components/datetime-picker-examples/` and pull in the picker and only that example's form library:
+
+```bash
+npx shadcn@latest add mrphilipp7/shadcn-datetime-picker/datetime-picker-react-hook-form
+```
+
+**Registry namespace (optional).** To install by a short name, add this registry to your `components.json`:
 
 ```json
 {
@@ -301,14 +307,9 @@ To use them, add this registry to your `components.json`:
 }
 ```
 
-Then you can install by name. Examples install to `components/datetime-picker-examples/` and pull in the picker and only that example's form library:
+Then `npx shadcn@latest add @mrphilipp7/datetime-picker-react-hook-form` works too.
 
-```bash
-npx shadcn@latest add @mrphilipp7/datetime-picker
-npx shadcn@latest add @mrphilipp7/datetime-picker-react-hook-form
-```
-
-**AI assistants.** With the registry configured, the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) (`npx shadcn@latest mcp init`) lets Claude Code, Cursor, and other MCP clients search this registry and pull the matching example for your form library. The installed component also carries JSDoc covering `Field` composition and the wiring for each form library, so assistants that read your codebase pick it up without any setup.
+**AI assistants.** With the namespace configured, the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) (`npx shadcn@latest mcp init`) lets Claude Code, Cursor, and other MCP clients search this registry and pull the matching example for your form library. The installed component also carries JSDoc covering `Field` composition and the wiring for each form library, so assistants that read your codebase pick it up without any setup.
 
 ## Development
 
@@ -327,7 +328,9 @@ Stories and tests live next to the component. `registry/datetime-picker/examples
 
 ### Maintaining this registry
 
-`public/r/*.json` is generated output, not hand-written. It's what the `npx shadcn add` URL above actually serves, with the component source embedded as `content`. After changing anything in `registry/` or `registry.json`, regenerate it before committing:
+The GitHub Registries install (`mrphilipp7/shadcn-datetime-picker/...`) reads the root `registry.json` and the source files in `registry/` directly from the default branch, so it picks up changes as soon as they're on `main`. Check it with `npx shadcn@latest registry validate mrphilipp7/shadcn-datetime-picker`.
+
+`public/r/*.json` is generated output, not hand-written. It's what the hosted URL and the `@mrphilipp7` namespace serve, with the component source embedded as `content`. After changing anything in `registry/` or `registry.json`, regenerate it before committing:
 
 ```bash
 npm run registry:build

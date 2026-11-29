@@ -8,11 +8,18 @@ import { Aside, Steps, TabItem, Tabs } from "@astrojs/starlight/components"
 <Tabs syncKey="install">
   <TabItem label="CLI">
     ```bash
+    npx shadcn@latest add mrphilipp7/shadcn-datetime-picker/datetime-picker
+    ```
+
+    This installs straight from the GitHub repo via [GitHub Registries](https://ui.shadcn.com/docs/registry/github). No `components.json` setup needed. Add `#<tag-or-commit>` to pin a version.
+  </TabItem>
+  <TabItem label="URL">
+    ```bash
     npx shadcn@latest add https://mrphilipp7.github.io/shadcn-datetime-picker/r/datetime-picker.json
     ```
   </TabItem>
   <TabItem label="Registry name">
-    Add the registry to your `components.json` once:
+    Optional: add the registry to your `components.json` once:
 
     ```json title="components.json"
     {
